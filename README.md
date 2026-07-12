@@ -43,8 +43,18 @@ sscan --help
 ```bash
 sscan                          # scan the current directory
 sscan src/ config/             # scan specific paths
+sscan --repo owner/name        # scan ANY GitHub repo (clone → scan → clean up)
 sscan --staged                 # pre-commit: scan only staged files
 sscan --json > report.json     # CI / tooling (secrets stay masked)
+```
+
+### Scan any GitHub repo
+
+Point `--repo` at any repository (yours or someone else's). It's shallow-cloned to a temp directory, scanned, and the clone is removed afterwards. Public repos need no auth; private repos use your `gh`/`git` credentials.
+
+```bash
+sscan --repo ahmethasmerdogan/hcrypt
+sscan --repo https://github.com/owner/name
 ```
 
 Example output:
@@ -81,6 +91,7 @@ sscan --staged || {
 
 | Option | Description |
 |---|---|
+| `--repo <owner/name>` | Scan a remote GitHub repo (shallow-clone → scan → remove); accepts a URL too |
 | `--staged` | Scan only git-staged files (pre-commit) |
 | `--min-severity <s>` | Fail (exit 1) at/above `critical\|high\|medium\|low` (default `medium`) |
 | `--no-entropy` | Disable high-entropy string detection |

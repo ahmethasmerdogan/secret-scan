@@ -43,8 +43,18 @@ sscan --help
 ```bash
 sscan                          # mevcut dizini tara
 sscan src/ config/             # belirli yolları tara
+sscan --repo owner/ad          # HERHANGİ bir GitHub reposunu tara (klonla → tara → sil)
 sscan --staged                 # pre-commit: yalnızca staged dosyalar
 sscan --json > report.json     # CI / araçlar (sırlar maskeli kalır)
+```
+
+### Herhangi bir GitHub reposunu tara
+
+`--repo`'yu herhangi bir repoya yönelt (seninki ya da başkasının). Geçici bir dizine sığ (shallow) klonlanır, taranır ve klon sonra silinir. Public repolar auth istemez; private repolar `gh`/`git` kimlik bilgilerini kullanır.
+
+```bash
+sscan --repo ahmethasmerdogan/hcrypt
+sscan --repo https://github.com/owner/ad
 ```
 
 Örnek çıktı:
@@ -81,6 +91,7 @@ sscan --staged || {
 
 | Seçenek | Açıklama |
 |---|---|
+| `--repo <owner/ad>` | Uzak bir GitHub reposunu tara (sığ klonla → tara → sil); URL de kabul eder |
 | `--staged` | Yalnızca git-staged dosyaları tara (pre-commit) |
 | `--min-severity <s>` | Şu ve üstünde başarısız (kod 1): `critical\|high\|medium\|low` (varsayılan `medium`) |
 | `--no-entropy` | Yüksek-entropi tespitini kapat |
