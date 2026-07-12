@@ -106,7 +106,7 @@ function main() {
   };
 
   const showUI = !flags.json && !flags.quiet;
-  if (showUI) process.stdout.write(ui.banner());
+  if (showUI) process.stdout.write(ui.banner(pkg.version));
 
   let paths;
   let cleanupDir = null;

@@ -28,8 +28,23 @@ function box(lines, { pad = 1 } = {}) {
   return out.join('\n');
 }
 
-function banner() {
-  return `\n  ${c.brightCyan('🔍 secret-scan')}  ${c.dim('· leaked-secret scanner')}\n`;
+// ASCII wordmark ("SSCAN") — sag tarafta tam ad + surum + slogan.
+function banner(version) {
+  const L = [
+    '╔═╗ ╔═╗ ╔═╗ ╔═╗ ╔╗╔',
+    '╚═╗ ╚═╗ ║   ╠═╣ ║║║',
+    '╚═╝ ╚═╝ ╚═╝ ╩ ╩ ╝╚╝',
+  ];
+  const v = version ? c.dim(`v${version}`) : '';
+  const out = [
+    '',
+    '  ' + c.brightCyan(c.bold(L[0])),
+    '  ' + c.brightCyan(c.bold(L[1])) + '   ' + c.bold(c.white('🔍 secret-scan')) + '  ' + v,
+    '  ' + c.cyan(c.bold(L[2])) + '   ' + c.dim('leaked-secret scanner · zero-dependency'),
+    '  ' + c.gray('─'.repeat(58)),
+    '',
+  ];
+  return out.join('\n');
 }
 
 // -------------------- bulgu render --------------------
