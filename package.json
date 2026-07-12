@@ -1,0 +1,39 @@
+{
+  "name": "secret-scan",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI that scans your code for leaked secrets (API keys, tokens, private keys, committed .env) — with a clean, colorful terminal UI.",
+  "bin": {
+    "sscan": "bin/sscan.js"
+  },
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/sscan.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "README.tr.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "security",
+    "secrets",
+    "secret-scanning",
+    "credentials",
+    "api-keys",
+    "leak-detection",
+    "pre-commit",
+    "gitleaks",
+    "cli",
+    "zero-dependency"
+  ],
+  "author": "Ahmet Erdogan (ahmethasmerdogan)",
+  "license": "MIT",
+  "private": true
+}
