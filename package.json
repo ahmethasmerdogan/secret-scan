@@ -35,5 +35,13 @@
   ],
   "author": "Ahmet Erdogan (ahmethasmerdogan)",
   "license": "MIT",
-  "private": true
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ahmethasmerdogan/secret-scan.git"
+  },
+  "homepage": "https://github.com/ahmethasmerdogan/secret-scan#readme",
+  "bugs": {
+    "url": "https://github.com/ahmethasmerdogan/secret-scan/issues"
+  }
 }
